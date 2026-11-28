@@ -1,0 +1,227 @@
+/* ──────────────────────────────────────────────────────────────
+   Linear — global yerleşim stilleri
+   Bileşene özel görünüm, ilgili widget'ın DEFAULT_CSS'inde durur.
+   ────────────────────────────────────────────────────────────── */
+
+Screen {
+    background: $background;
+}
+
+#screen-body {
+    height: 1fr;
+}
+
+/* ── Çalışma alanı: menü + içerik ───────────────────────────── */
+
+#workspace {
+    height: 1fr;
+    padding: 1 2;
+}
+
+#sidebar {
+    width: 32;
+    height: 1fr;
+    margin-right: 2;
+    padding: 1 1;
+    background: $surface;
+    border: round $primary 25%;
+    border-title-color: $text-muted;
+}
+
+#sidebar:focus-within {
+    border: round $primary 70%;
+    border-title-color: $primary;
+}
+
+#content {
+    width: 1fr;
+    height: 1fr;
+    padding: 1 3;
+    background: $surface;
+    border: round $primary 15%;
+}
+
+#content:focus-within {
+    border: round $accent 60%;
+}
+
+/* ── Ortak metin sınıfları ──────────────────────────────────── */
+
+.section-title {
+    color: $text-muted;
+    text-style: bold;
+    margin: 1 0 0 0;
+}
+
+.muted-note {
+    color: $text-disabled;
+    text-style: italic;
+    margin-top: 1;
+}
+
+/* ── Matris girdi ızgarası ──────────────────────────────────── */
+
+.matrix-grid {
+    height: auto;
+    width: auto;
+    padding: 0 2 1 2;
+    margin-top: 1;
+    background: $panel 45%;
+    border: round $primary 25%;
+}
+
+.matrix-col-headers {
+    height: 1;
+    width: auto;
+}
+
+.col-header {
+    width: 14;
+    margin-right: 1;
+    color: $primary;
+    text-style: bold;
+    text-align: right;
+}
+
+.col-header-wide {
+    width: auto;
+    padding-left: 2;
+    color: $text-muted;
+    text-style: bold;
+}
+
+.matrix-row {
+    height: 1;
+    width: auto;
+    margin-top: 1;
+}
+
+.row-label {
+    width: 9;
+    color: $text-muted;
+    text-style: bold;
+}
+
+.matrix-row > MatrixCellInput {
+    margin-right: 1;
+}
+
+.equation-hint {
+    padding-left: 2;
+    color: $text-muted;
+}
+
+/* ── Önizleme ve Gauss-Jordan aşama kartları ────────────────── */
+
+.preview-row,
+.stage-row {
+    height: auto;
+    width: 100%;
+    margin-top: 1;
+}
+
+.preview-box,
+.stage-card {
+    width: 1fr;
+    height: auto;
+    margin-right: 2;
+    padding: 0 2;
+    background: $panel 55%;
+    border: round $primary 20%;
+}
+
+.preview-box > .section-title,
+.stage-card > .section-title {
+    margin-top: 0;
+}
+
+.matrix-block {
+    height: auto;
+    color: $text;
+}
+
+.roots-block {
+    height: auto;
+    color: $accent;
+    text-style: bold;
+}
+
+.status-block {
+    height: auto;
+    color: $text-muted;
+}
+
+.dimension-banner {
+    width: 100%;
+    height: auto;
+    padding: 0 2;
+    background: $panel;
+    color: $primary;
+    text-style: bold;
+    border: round $primary 30%;
+}
+
+/* ── Yardım tablosu ─────────────────────────────────────────── */
+
+.shortcut-grid {
+    grid-size: 2;
+    grid-columns: 16 1fr;
+    grid-rows: 1;
+    grid-gutter: 0 2;
+    height: auto;
+    margin-top: 1;
+}
+
+.shortcut-key {
+    color: $primary;
+    text-style: bold;
+}
+
+.shortcut-desc {
+    color: $text-muted;
+}
+
+/* ── Duyarlı (responsive) yerleşim ──────────────────────────────
+   Not: Widget DEFAULT_CSS'leri kapsamlıdır (scoped); `Screen.-narrow`
+   gibi ekran sınıflarına bağlı kurallar bu dosyada tutulmalıdır.
+   ────────────────────────────────────────────────────────────── */
+
+Screen.-wide #sidebar {
+    width: 36;
+}
+
+Screen.-narrow #workspace {
+    layout: vertical;
+    padding: 0 1;
+}
+
+Screen.-narrow #sidebar {
+    width: 1fr;
+    height: auto;
+    max-height: 10;
+    margin: 0 0 1 0;
+    padding: 0 1;
+}
+
+Screen.-narrow #content {
+    padding: 0 1;
+}
+
+Screen.-narrow .preview-row,
+Screen.-narrow .stage-row {
+    layout: vertical;
+}
+
+Screen.-narrow .preview-box,
+Screen.-narrow .stage-card {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 1;
+}
+
+Screen.-narrow .equation-hint,
+Screen.-narrow .col-header-wide,
+Screen.-narrow AppHeader > .tagline,
+Screen.-narrow KeyHintBar > .meta {
+    display: none;
+}
